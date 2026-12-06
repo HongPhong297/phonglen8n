@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 8 — Một tin báo cáo mỗi sáng</title>
+<style>
+  :root{
+    --paper:#fbf7ee; --paper2:#f4eee0; --ink:#1e1b16; --ink2:#4a453c;
+    --red:#b3261e; --blue:#1f4e79; --green:#2f6b3a; --pencil:#6f6858;
+    --line:rgba(30,27,22,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);background:var(--paper);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.62;padding:0 16px 80px}
+  em{font-style:normal;color:var(--red);font-weight:600}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(31,78,121,.055) 27px 28px),
+      radial-gradient(900px 500px at 10% -10%,#fffdf7,transparent 70%)}
+  .page{max-width:820px;margin:0 auto;position:relative;z-index:1}
+  .back{display:inline-block;margin:26px 0 0;font-size:13px;color:var(--blue);text-decoration:none;
+    border-bottom:1px dotted rgba(31,78,121,.5)}
+  .back:hover{border-bottom-style:solid}
+  header{padding:22px 0 8px;position:relative}
+  .kicker{display:inline-block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--red);border-bottom:2px solid var(--red);padding-bottom:4px}
+  h1{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+    font-size:clamp(38px,7.5vw,70px);line-height:1;letter-spacing:-.02em;margin:16px 0 8px;font-weight:400}
+  h1 em{color:var(--red)}
+  .sub{font-size:15.5px;color:var(--ink2);max-width:580px;margin:0 0 20px}
+  .sub b{color:var(--ink)}
+  .seal{position:absolute;right:0;top:16px;width:118px;height:118px;border:3px double var(--green);
+    border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--green);
+    font-size:10px;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-10deg);opacity:.85;padding:12px;line-height:1.35}
+  .seal b{display:block;font-size:17px;letter-spacing:0;margin:2px 0}
+  @media(max-width:660px){.seal{display:none}}
+  .remember{margin:24px 0 0;padding:20px 24px;background:var(--paper2);border-left:5px solid var(--red);font-size:18.5px;line-height:1.5}
+  .remember small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+  .remember b{background:linear-gradient(transparent 62%,#ffe9a8 62%)}
+  section{margin:44px 0 0;position:relative;padding-left:56px}
+  @media(max-width:660px){section{padding-left:0}}
+  .no{position:absolute;left:0;top:2px;font-size:12px;font-weight:700;color:#fff;background:var(--ink);
+    width:34px;height:34px;display:grid;place-items:center;border-radius:2px}
+  @media(max-width:660px){.no{position:static;display:inline-grid;margin-bottom:10px}}
+  h2{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:26px;font-weight:400;margin:0 0 4px}
+  h2 small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil);margin-bottom:6px;font-weight:400}
+  h3{font-size:16.5px;margin:20px 0 6px;font-weight:700}
+  p{margin:0 0 12px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;
+    background:rgba(31,78,121,.09);color:var(--blue);padding:2px 5px;border-radius:3px}
+  .note{margin:14px 0;padding:13px 16px;background:rgba(179,38,30,.05);border:1px dashed rgba(179,38,30,.45);font-size:15px}
+  .note b{color:var(--red)}
+  .card{margin:16px 0 6px;background:#fff;border:1px solid var(--line);box-shadow:3px 4px 0 rgba(30,27,22,.07)}
+  .card-head{padding:12px 18px;border-bottom:1px dashed var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    background:linear-gradient(90deg,rgba(31,78,121,.05),transparent)}
+  .card-head .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--blue);padding:3px 8px;border-radius:2px}
+  .card-head h4{margin:0;font-size:18px;font-weight:400}
+  .card-body{padding:16px 18px}
+  .chain{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;background:var(--paper2);
+    padding:12px 14px;border-radius:3px;overflow-x:auto;white-space:nowrap;margin:0 0 12px}
+  .chain i{color:var(--red);font-style:normal}
+  .run{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:700px){.run{grid-template-columns:1fr}}
+  .run div{font-size:15px}
+  .run span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:3px}
+  .prompt{margin:14px 0 0;border:1px solid var(--line);background:#fcfaf4}
+  .prompt-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;
+    background:rgba(47,107,58,.07);border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--green)}
+  .copy{font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+    background:#fff;border:1px solid var(--green);color:var(--green);padding:4px 10px;border-radius:2px}
+  .copy:hover,.copy.ok{background:var(--green);color:#fff}
+  pre{margin:0;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:#24211b}
+  table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px;background:#fff}
+  th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);
+    padding:9px 12px;border-bottom:1.5px solid var(--ink)}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  .mono td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--blue)}
+  .ok{color:var(--green);font-weight:700}
+  .bad{color:var(--red);font-weight:700}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;margin-bottom:8px;background:#fff;
+    border:1px solid var(--line);cursor:pointer}
+  .check:hover{border-color:rgba(31,78,121,.5)}
+  .check input{position:absolute;opacity:0;width:0;height:0}
+  .box{flex:0 0 20px;width:20px;height:20px;margin-top:3px;border:1.5px solid var(--ink);display:grid;place-items:center;background:#fff}
+  .box::after{content:"✓";font-size:14px;font-weight:700;color:#fff;opacity:0}
+  .check input:checked + .box{background:var(--green);border-color:var(--green)}
+  .check input:checked + .box::after{opacity:1}
+  .check input:checked ~ .txt{color:var(--pencil);text-decoration:line-through}
+  .txt{font-size:15.5px}
+  .progress{display:flex;align-items:center;gap:14px;margin:14px 0 18px;font-size:13px;color:var(--ink2)}
+  .bar{flex:1;height:8px;background:rgba(30,27,22,.10);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s ease}
+  .stamp{margin:18px 0 0;display:none;width:max-content;padding:10px 22px;color:var(--red);
+    border:4px double var(--red);border-radius:6px;transform:rotate(-4deg);font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+  .stamp.on{display:block;animation:slam .35s ease-out}
+  @keyframes slam{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:700px){.extras{grid-template-columns:1fr}}
+  .extra{padding:16px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue)}
+  .extra h4{margin:0 0 6px;font-size:16px}
+  .extra p{margin:0;font-size:14.5px;color:var(--ink2)}
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--pencil)}
+  footer b{color:var(--ink)}
+  footer a{color:var(--blue)}
+  @media print{body{background:#fff;padding:0;font-size:12pt}body::before{display:none}
+    .copy,.progress,.bar,.back{display:none}section{break-inside:avoid}.card,.check{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="index.html">← mục lục khoá</a>
+
+  <header>
+    <div class="kicker">Buổi 8 · Chương 6 · Giáo trình n8n 2026</div>
+    <h1>Một tin <em>mỗi sáng</em></h1>
+    <p class="sub">Tám buổi trước bạn dựng máy. Hôm nay bạn dạy nó tự báo cáo — để nếu nó chết, bạn biết trước khi khách biết.</p>
+    <div class="seal"><span>4<br><b>con số</b></span></div>
+
+    <div class="remember"><small>Một câu để nhớ</small>Ba kênh ghi sổ ba kiểu — muốn làm báo cáo thì phải <b>đưa về cùng một kiểu trước</b>, không cộng thẳng.</div>
+  </header>
+
+  <section>
+    <div class="no">0</div>
+    <h2><small>Trước khi vào lớp</small>Chuẩn bị</h2>
+
+    <table><tr><th>Việc</th><th>Ghi chú</th></tr><tr><td>Dữ liệu các buổi trước: sổ việc, sổ hoá đơn, log Zalo, log Page</td><td>có bao nhiêu dùng bấy nhiêu</td></tr><tr><td>Kênh nhận báo cáo: Telegram hoặc Zalo</td><td>một cái là đủ</td></tr></table>
+  </section>
+
+  <section>
+    <div class="no">1</div>
+    <h2><small>Phần chính · 45 phút</small>Một tin báo cáo mỗi sáng</h2>
+<div class="card">
+      <div class="card-head"><span class="tag">Workflow chính</span><h4>Gom đa kênh → 1 tin</h4></div>
+      <div class="card-body">
+        <p class="chain">Schedule 7:00 <i>→</i> đọc 3 nguồn <i>→</i> đưa về cùng kiểu <i>→</i> AI viết 5 dòng <i>→</i> gửi</p>
+        <div class="run">
+          <div><span>Chạy thế nào</span>7 giờ sáng điện thoại rung: “Hôm qua: 7 đơn · 3.150.000đ · 12 tin khách · 1 việc quá hạn · 1 workflow lỗi”.</div>
+          <div><span>Giúp gì</span>Không phải mở ba cái sheet để biết hôm qua thế nào — và biết máy có đang chạy không trước khi khách biết.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="no">2</div>
+    <h2><small>Xem trước</small>Tin báo cáo trông thế nào</h2>
+
+    <div class="card"><div class="card-body">
+      <p style="font-size:15.5px;line-height:1.9;margin:0">
+      ☀️ <b>Hôm qua:</b> 7 đơn · 3.150.000đ<br>
+      💬 12 tin khách · 2 tin đã chuyển người<br>
+      ⚠️ <b>1 workflow lỗi:</b> “Hoá đơn” — node Sheets<br>
+      📌 <b>Hôm nay:</b> 3 việc sắp tới hạn · 2 đơn chờ giao
+      </p>
+    </div></div>
+    <div class="note"><b>Luật của bảng tin:</b> ngày không có gì vẫn phải gửi tin với “0 đơn”. Một tin “0 đơn” là bằng chứng máy còn sống; không có tin nào là dấu hiệu máy đã chết.</div>
+  </section>
+
+  <section>
+    <div class="no">3</div>
+    <h2><small>Dán vào Claude</small>Yêu cầu mẫu</h2>
+<div class="prompt">
+      <div class="prompt-h"><span>Nói với Claude</span><button class="copy" data-copy>Copy</button></div>
+      <pre>Tạo workflow "báo cáo sáng" gửi Telegram cho tôi lúc 7:00 mỗi ngày.
+Đọc: sổ việc (buổi 1), sổ hoá đơn và log tin nhắn (các buổi trước), sổ lỗi (buổi 6).
+Đưa về cùng một kiểu trước khi cộng — không cộng thẳng ba sheet khác cột.
+Ghép thành 1 tin nhiều dòng: đơn, tiền, tin khách, việc sắp hạn, workflow lỗi.
+Ngày không có gì vẫn gửi "0".
+Dùng múi giờ Asia/Ho_Chi_Minh. Nói rõ chỗ nào dễ lệch ngày.</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="no">4</div>
+    <h2><small>Nếu còn thời gian</small>Ba việc nối tiếp</h2>
+<div class="extras"><div class="extra"><h4>Tab báo cáo trên trang nội bộ</h4><p>Bấm link thấy 4 con số to + bảng chi tiết; tin nhắn chỉ gửi kèm link. Viên gạch cuối của trang nội bộ.</p></div><div class="extra"><h4>So sánh tuần trước</h4><p>Cùng workflow, thêm một dòng “+18% so tuần trước” — biết đang lên hay xuống.</p></div></div>
+  </section>
+
+  <section>
+    <div class="no">5</div>
+    <h2><small>Cuối khoá · 10 phút</small>Bàn giao</h2>
+
+    <table><tr><th>Việc</th><th>Đạt khi</th></tr><tr><td>Dọn workflow chết</td><td>chỉ còn những cái đang dùng, đều <b>Active</b></td></tr><tr><td>Sổ tay 1 trang</td><td>workflow · chạy lúc nào · hỏng hỏi ai · tốn bao nhiêu/tháng</td></tr><tr><td>Bàn giao chéo</td><td>người bên cạnh đọc 60 giây, nói được nó làm gì</td></tr><tr><td>Hẹn 30 ngày</td><td>mở lại bảng tin sáng, xem còn sống không</td></tr></table>
+  </section>
+
+  <section>
+    <div class="no">6</div>
+    <h2><small>Cuối buổi · 5 phút</small>Nộp bài</h2>
+<div class="progress"><span id="ptxt">0 / 5</span><div class="bar"><i id="fill"></i></div></div>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">Ảnh tin báo cáo thật, đủ 4 số</span></label>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">Số khớp khi đếm tay một ngày</span></label>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">Ngày không có gì vẫn có tin “0”</span></label>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">Sổ tay 1 trang đã viết</span></label>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">Người khác đọc workflow 60 giây và hiểu</span></label>
+    <div class="stamp" id="stamp">Đã nộp đủ · Buổi 8</div>
+  </section>
+
+
+
+  <footer>
+    <div><b>Hết khoá.</b> Việc còn lại: giữ cho hệ thống sống, và mỗi tháng thêm một workflow.</div>
+    <div><a href="index.html">← mục lục khoá</a></div>
+  </footer>
+</div>
+<script>
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  var fill = document.getElementById('fill'), ptxt = document.getElementById('ptxt');
+  var stamp = document.getElementById('stamp'), full = false;
+  function update(){
+    var n = boxes.filter(function(b){return b.checked}).length;
+    fill.style.width = (boxes.length ? Math.round(n / boxes.length * 100) : 0) + '%';
+    ptxt.textContent = n + ' / ' + boxes.length;
+    if (n === boxes.length && boxes.length){ if(!full){stamp.classList.add('on')} full = true; }
+    else { stamp.classList.remove('on'); full = false; }
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', update) });
+  function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.closest('.prompt').querySelector('pre').innerText;
+      var ok = function(){ btn.textContent='Đã copy ✓'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('ok') },1600) };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(ok).catch(function(){fb(t);ok()});
+      } else { fb(t); ok() }
+    });
+  });
+</script>
+</body>
+</html>

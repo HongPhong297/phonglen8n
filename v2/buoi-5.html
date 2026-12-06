@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 5 — AI đọc hộ giấy tờ</title>
+<style>
+  :root{
+    --paper:#fbf7ee; --paper2:#f4eee0; --ink:#1e1b16; --ink2:#4a453c;
+    --red:#b3261e; --blue:#1f4e79; --green:#2f6b3a; --pencil:#6f6858;
+    --line:rgba(30,27,22,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);background:var(--paper);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.62;padding:0 16px 80px}
+  em{font-style:normal;color:var(--red);font-weight:600}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(31,78,121,.055) 27px 28px),
+      radial-gradient(900px 500px at 10% -10%,#fffdf7,transparent 70%)}
+  .page{max-width:820px;margin:0 auto;position:relative;z-index:1}
+  .back{display:inline-block;margin:26px 0 0;font-size:13px;color:var(--blue);text-decoration:none;
+    border-bottom:1px dotted rgba(31,78,121,.5)}
+  .back:hover{border-bottom-style:solid}
+  header{padding:22px 0 8px;position:relative}
+  .kicker{display:inline-block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--red);border-bottom:2px solid var(--red);padding-bottom:4px}
+  h1{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+    font-size:clamp(38px,7.5vw,70px);line-height:1;letter-spacing:-.02em;margin:16px 0 8px;font-weight:400}
+  h1 em{color:var(--red)}
+  .sub{font-size:15.5px;color:var(--ink2);max-width:580px;margin:0 0 20px}
+  .sub b{color:var(--ink)}
+  .seal{position:absolute;right:0;top:16px;width:118px;height:118px;border:3px double var(--green);
+    border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--green);
+    font-size:10px;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-10deg);opacity:.85;padding:12px;line-height:1.35}
+  .seal b{display:block;font-size:17px;letter-spacing:0;margin:2px 0}
+  @media(max-width:660px){.seal{display:none}}
+  .remember{margin:24px 0 0;padding:20px 24px;background:var(--paper2);border-left:5px solid var(--red);font-size:18.5px;line-height:1.5}
+  .remember small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+  .remember b{background:linear-gradient(transparent 62%,#ffe9a8 62%)}
+  section{margin:44px 0 0;position:relative;padding-left:56px}
+  @media(max-width:660px){section{padding-left:0}}
+  .no{position:absolute;left:0;top:2px;font-size:12px;font-weight:700;color:#fff;background:var(--ink);
+    width:34px;height:34px;display:grid;place-items:center;border-radius:2px}
+  @media(max-width:660px){.no{position:static;display:inline-grid;margin-bottom:10px}}
+  h2{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:26px;font-weight:400;margin:0 0 4px}
+  h2 small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil);margin-bottom:6px;font-weight:400}
+  h3{font-size:16.5px;margin:20px 0 6px;font-weight:700}
+  p{margin:0 0 12px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;
+    background:rgba(31,78,121,.09);color:var(--blue);padding:2px 5px;border-radius:3px}
+  .note{margin:14px 0;padding:13px 16px;background:rgba(179,38,30,.05);border:1px dashed rgba(179,38,30,.45);font-size:15px}
+  .note b{color:var(--red)}
+  .card{margin:16px 0 6px;background:#fff;border:1px solid var(--line);box-shadow:3px 4px 0 rgba(30,27,22,.07)}
+  .card-head{padding:12px 18px;border-bottom:1px dashed var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    background:linear-gradient(90deg,rgba(31,78,121,.05),transparent)}
+  .card-head .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--blue);padding:3px 8px;border-radius:2px}
+  .card-head h4{margin:0;font-size:18px;font-weight:400}
+  .card-body{padding:16px 18px}
+  .chain{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;background:var(--paper2);
+    padding:12px 14px;border-radius:3px;overflow-x:auto;white-space:nowrap;margin:0 0 12px}
+  .chain i{color:var(--red);font-style:normal}
+  .run{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:700px){.run{grid-template-columns:1fr}}
+  .run div{font-size:15px}
+  .run span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);margin-bottom:3px}
+  .prompt{margin:14px 0 0;border:1px solid var(--line);background:#fcfaf4}
+  .prompt-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;
+    background:rgba(47,107,58,.07);border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--green)}
+  .copy{font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+    background:#fff;border:1px solid var(--green);color:var(--green);padding:4px 10px;border-radius:2px}
+  .copy:hover,.copy.ok{background:var(--green);color:#fff}
+  pre{margin:0;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:#24211b}
+  table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px;background:#fff}
+  th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);
+    padding:9px 12px;border-bottom:1.5px solid var(--ink)}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  .mono td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--blue)}
+  .ok{color:var(--green);font-weight:700}
+  .bad{color:var(--red);font-weight:700}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;margin-bottom:8px;background:#fff;
+    border:1px solid var(--line);cursor:pointer}
+  .check:hover{border-color:rgba(31,78,121,.5)}
+  .check input{position:absolute;opacity:0;width:0;height:0}
+  .box{flex:0 0 20px;width:20px;height:20px;margin-top:3px;border:1.5px solid var(--ink);display:grid;place-items:center;background:#fff}
+  .box::after{content:"✓";font-size:14px;font-weight:700;color:#fff;opacity:0}
+  .check input:checked + .box{background:var(--green);border-color:var(--green)}
+  .check input:checked + .box::after{opacity:1}
+  .check input:checked ~ .txt{color:var(--pencil);text-decoration:line-through}
+  .txt{font-size:15.5px}
+  .progress{display:flex;align-items:center;gap:14px;margin:14px 0 18px;font-size:13px;color:var(--ink2)}
+  .bar{flex:1;height:8px;background:rgba(30,27,22,.10);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s ease}
+  .stamp{margin:18px 0 0;display:none;width:max-content;padding:10px 22px;color:var(--red);
+    border:4px double var(--red);border-radius:6px;transform:rotate(-4deg);font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+  .stamp.on{display:block;animation:slam .35s ease-out}
+  @keyframes slam{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:700px){.extras{grid-template-columns:1fr}}
+  .extra{padding:16px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue)}
+  .extra h4{margin:0 0 6px;font-size:16px}
+  .extra p{margin:0;font-size:14.5px;color:var(--ink2)}
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--pencil)}
+  footer b{color:var(--ink)}
+  footer a{color:var(--blue)}
+  @media print{body{background:#fff;padding:0;font-size:12pt}body::before{display:none}
+    .copy,.progress,.bar,.back{display:none}section{break-inside:avoid}.card,.check{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="index.html">← mục lục khoá</a>
+
+  <header>
+    <div class="kicker">Buổi 5 · Chương 4 · Giáo trình n8n 2026</div>
+    <h1>AI <em>đọc hộ</em></h1>
+    <p class="sub">Hợp đồng 12 trang vào, ra 5 ý chính, 3 việc phải làm và ngày hết hạn. Đây là thứ buổi 2 không làm được.</p>
+    <div class="seal"><span>2<br><b>sổ</b></span></div>
+
+    <div class="remember"><small>Một câu để nhớ</small>AI chỉ giỏi khi bạn <b>đưa đủ dữ liệu và nói rõ khuôn trả lời</b> — thiếu thì nó tự nghĩ ra.</div>
+  </header>
+
+  <section>
+    <div class="no">0</div>
+    <h2><small>Trước khi vào lớp</small>Chuẩn bị</h2>
+
+    <table><tr><th>Việc</th><th>Ghi chú</th></tr><tr><td>Key AI (node đọc văn bản dài)</td><td>một key dùng cả khoá</td></tr><tr><td>Thư mục Drive tên <code>Chờ đọc</code></td><td>đây là hộp thư của bạn</td></tr><tr><td>3 file thật: 1 hợp đồng 5–15 trang · 1 báo giá · 1 biên bản họp</td><td>file thật mới thấy giá trị</td></tr></table>
+  </section>
+
+  <section>
+    <div class="no">1</div>
+    <h2><small>Phần chính · 50 phút</small>Thả file vào, sáng ra có tóm tắt</h2>
+<div class="card">
+      <div class="card-head"><span class="tag">Workflow chính</span><h4>Máy đọc hộ giấy tờ dài</h4></div>
+      <div class="card-body">
+        <p class="chain">Drive “Chờ đọc” <i>→</i> tải file <i>→</i> AI phân loại + tóm tắt <i>→</i> 2 sổ <i>→</i> Telegram</p>
+        <div class="run">
+          <div><span>Chạy thế nào</span>Sáng thả hợp đồng thuê nhà 12 trang vào thư mục. Tối có tin: “Hợp đồng thuê nhà · 5 ý · hết hạn 30/11/2027 · chấm dứt trước 60 ngày là mất cọc”.</div>
+          <div><span>Giúp gì</span>Người không có luật sư vẫn nắm được hợp đồng trước khi ký, và không bỏ sót ngày hết hạn.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="no">2</div>
+    <h2><small>Phần khó nhất</small>Khuôn trả lời bắt buộc</h2>
+
+     <table><tr><th>Trường</th><th>Ví dụ</th></tr><tr><td>loại</td><td>hợp đồng · báo giá · biên bản · khác</td></tr><tr><td>5 ý chính</td><td>“Thuê 2 năm, 12tr/tháng, cọc 2 tháng, được sửa chữa nhỏ”</td></tr><tr><td>mốc ngày</td><td>30/11/2027 hết hạn · ngày 5 hàng tháng thanh toán</td></tr><tr><td>việc phải làm</td><td>“Gia hạn trước 30/9/2027, nếu không mất quyền ưu tiên”</td></tr><tr><td>rủi ro</td><td>“Chấm dứt trước hạn mất cọc” · “Tăng giá trần 10%/năm”</td></tr></table><div class="note"><b>Không có khuôn thì AI viết một đoạn văn dài</b> — đọc xong vẫn không biết phải làm gì. Khuôn là thứ biến “tóm tắt” thành “dùng được”.</div>
+  </section>
+
+  <section>
+    <div class="no">3</div>
+    <h2><small>Chia sổ mở rộng</small>Hai sổ, mỗi sổ một việc</h2>
+
+    <table><tr><th>Sổ</th><th>Mỗi dòng là gì</th><th>Ai đọc sổ này</th></tr><tr><td><code>Tài liệu</code></td><td>1 file: loại · 5 ý · link</td><td>bạn, khi cần nhớ đã ký gì</td></tr><tr><td><code>Mốc &amp; việc</code></td><td>1 mốc hoặc 1 việc: ngày · nội dung · file gốc</td><td><b>workflow nhắc hạn của buổi 1</b></td></tr></table><p style="margin-top:12px">Tách hai sổ vì chúng phục vụ hai việc khác nhau: một để tra cứu, một để nhắc. Gộp lại thì mỗi lần nhắc phải lọc lại từ đầu.</p>
+  </section>
+
+  <section>
+    <div class="no">4</div>
+    <h2><small>Đây là chỗ hơn buổi 2</small>Từ khoá vs nội dung</h2>
+
+    <table><tr><th></th><th>Buổi 2</th><th>Buổi 5</th></tr><tr><td>Máy dựa vào</td><td><b>tên / người gửi</b></td><td><b>nội dung bên trong file</b></td></tr><tr><td>Mail “Thông báo phí tháng 11”</td><td>rơi vào <i>Khác</i></td><td>AI đọc → biết là hoá đơn điện</td></tr><tr><td>File scan chỉ có ảnh</td><td>không đọc được</td><td>đọc được</td></tr><tr><td>Khi sai</td><td>biết ngay vì sao</td><td>phải kiểm tra lại bằng tay</td></tr></table>
+  </section>
+
+  <section>
+    <div class="no">5</div>
+    <h2><small>Dán vào Claude</small>Yêu cầu mẫu</h2>
+<div class="prompt">
+      <div class="prompt-h"><span>Nói với Claude</span><button class="copy" data-copy>Copy</button></div>
+      <pre>Đọc các file trong thư mục Drive "Chờ đọc".
+Với mỗi file: phân loại (hợp đồng / báo giá / biên bản / khác), rồi trả về đúng 5 trường:
+loại, 5 ý chính, các mốc ngày, việc phải làm, rủi ro.
+Chỉ dùng thông tin có trong file, không suy đoán. Không tìm thấy thì ghi "không có".
+Ghi 1 dòng vào sheet "Tài liệu", mỗi mốc 1 dòng vào sheet "Mốc & việc".
+Sau đó chuyển file sang thư mục "Đã đọc" và gửi tôi 1 tin Telegram tóm tắt 6 dòng.</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="no">6</div>
+    <h2><small>Nếu còn thời gian</small>Ba việc nối tiếp</h2>
+<div class="extras"><div class="extra"><h4>So sánh báo giá</h4><p>3 báo giá PDF → một bảng: nhà cung cấp · giá · thời gian giao · điều kiện. Việc này làm tay mất cả buổi sáng.</p></div><div class="extra"><h4>Trang xem tài liệu đã tóm tắt</h4><p>Mở link thấy danh sách, bấm một dòng ra tóm tắt + file gốc. Viên gạch thứ ba của trang nội bộ.</p></div></div>
+  </section>
+
+  <section>
+    <div class="no">7</div>
+    <h2><small>Cuối buổi · 5 phút</small>Nộp bài</h2>
+<div class="progress"><span id="ptxt">0 / 4</span><div class="bar"><i id="fill"></i></div></div>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">3 file khác loại đều được phân loại đúng</span></label>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">Sổ <code>Tài liệu</code> có 3 dòng, mỗi dòng 5 ý</span></label>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">Sổ <code>Mốc &amp; việc</code> có ít nhất 2 mốc ngày</span></label>
+    <label class="check"><input type="checkbox" data-count><span class="box"></span>
+      <span class="txt">Workflow nhắc hạn của buổi 1 nhận được mốc mới</span></label>
+    <div class="stamp" id="stamp">Đã nộp đủ · Buổi 5</div>
+  </section>
+
+
+
+  <footer>
+    <div><b>Buổi sau:</b> bot Zalo trả lời theo bảng hỏi–đáp, và một chỗ bắt lỗi dùng chung cho cả hệ thống.</div>
+    <div><a href="index.html">← mục lục khoá</a></div>
+  </footer>
+</div>
+<script>
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  var fill = document.getElementById('fill'), ptxt = document.getElementById('ptxt');
+  var stamp = document.getElementById('stamp'), full = false;
+  function update(){
+    var n = boxes.filter(function(b){return b.checked}).length;
+    fill.style.width = (boxes.length ? Math.round(n / boxes.length * 100) : 0) + '%';
+    ptxt.textContent = n + ' / ' + boxes.length;
+    if (n === boxes.length && boxes.length){ if(!full){stamp.classList.add('on')} full = true; }
+    else { stamp.classList.remove('on'); full = false; }
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', update) });
+  function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.closest('.prompt').querySelector('pre').innerText;
+      var ok = function(){ btn.textContent='Đã copy ✓'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('ok') },1600) };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(ok).catch(function(){fb(t);ok()});
+      } else { fb(t); ok() }
+    });
+  });
+</script>
+</body>
+</html>

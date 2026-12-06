@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khoá n8n — Bản 2</title>
 <style>
-  :root{--paper:#fbf7ee;--ink:#1e1b16;--ink2:#4a453c;--red:#b3261e;--blue:#1f4e79;--green:#2f6b3a;--pencil:#6f6858;--line:rgba(30,27,22,.14)}
+  :root{--paper:#fbf7ee;--paper2:#f4eee0;--ink:#1e1b16;--ink2:#4a453c;--red:#b3261e;--blue:#1f4e79;--green:#2f6b3a;--pencil:#6f6858;--line:rgba(30,27,22,.14)}
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);padding:0 16px 70px;
     font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.62}
@@ -18,7 +18,7 @@
   h1{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:clamp(34px,7vw,58px);line-height:1;margin:16px 0 8px;font-weight:400;letter-spacing:-.02em}
   h1 em{font-style:normal;color:var(--red)}
   p.sub{color:var(--ink2);font-size:15.5px;max-width:560px;margin:0 0 20px}
-  .note{margin:18px 0 26px;padding:14px 18px;background:#f4eee0;border-left:5px solid var(--red);font-size:15px}
+  .note{margin:18px 0 26px;padding:14px 18px;background:var(--paper2);border-left:5px solid var(--red);font-size:15px}
   .note b{color:var(--red)}
   a.row{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;
     padding:16px 18px;margin-bottom:9px;background:#fff;border:1px solid var(--line);
@@ -27,23 +27,20 @@
   .n{font-family:"Palatino Linotype",Georgia,serif;font-size:24px;color:var(--red);line-height:1}
   .t b{display:block;font-size:17.5px;font-weight:700;letter-spacing:-.01em}
   .t span{display:block;font-size:13.5px;color:var(--pencil);margin-top:2px}
-  .dim{opacity:.45;pointer-events:none;box-shadow:none}
   .badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--green);color:var(--green);border-radius:2px;white-space:nowrap}
-  .badge.soon{border-color:var(--line);color:var(--pencil)}
   footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--pencil)}
   footer a{color:var(--blue)}
 </style>
 </head>
 <body>
 <div class="page">
-
   <header>
     <div class="kicker">Khoá n8n · Bản 2</div>
     <h1>Học bằng cách <em>nói</em></h1>
     <p class="sub">Tám buổi bám giáo trình trung tâm, nhưng làm bằng workflow thật: nối Claude với n8n, rồi để nó dựng — bạn gỡ rối khi cần.</p>
   </header>
 
-  <div class="note"><b>Đang mở dần.</b> Buổi 1 có trước; các buổi còn lại mở lần lượt. Bản cũ vẫn nằm ở <a href="../">trang chủ</a> cho lớp trước.</div>
+  <div class="note"><b>Đủ 8 buổi.</b> Bản cũ vẫn nằm ở <a href="../">trang chủ</a> cho lớp trước.</div>
 
   <a class="row" href="buoi-1.html">
     <div class="n">1</div>
@@ -51,47 +48,47 @@
     <div class="badge">Mở</div>
   </a>
 
-  <div class="row dim">
+  <a class="row" href="buoi-2.html">
     <div class="n">2</div>
     <div class="t"><b>Hoá đơn về là tự lưu</b><span>Chương 2 · email, file, Drive, Sheets, Telegram</span></div>
-    <div class="badge soon">Sắp mở</div>
-  </div>
+    <div class="badge">Mở</div>
+  </a>
 
-  <div class="row dim">
+  <a class="row" href="buoi-3.html">
     <div class="n">3</div>
     <div class="t"><b>Mang nhà đi</b><span>Chương 7 · tự host sớm: instance riêng, cắm lại chìa khoá</span></div>
-    <div class="badge soon">Sắp mở</div>
-  </div>
+    <div class="badge">Mở</div>
+  </a>
 
-  <div class="row dim">
+  <a class="row" href="buoi-4.html">
     <div class="n">4</div>
     <div class="t"><b>AI soạn giấy tờ</b><span>Chương 3 · vibe: tạo, đọc lại, nâng cấp</span></div>
-    <div class="badge soon">Sắp mở</div>
-  </div>
+    <div class="badge">Mở</div>
+  </a>
 
-  <div class="row dim">
+  <a class="row" href="buoi-5.html">
     <div class="n">5</div>
     <div class="t"><b>AI đọc hộ giấy tờ</b><span>Chương 4 · tóm tắt, phân loại, chia sổ</span></div>
-    <div class="badge soon">Sắp mở</div>
-  </div>
+    <div class="badge">Mở</div>
+  </a>
 
-  <div class="row dim">
+  <a class="row" href="buoi-6.html">
     <div class="n">6</div>
     <div class="t"><b>Bot Zalo + một chỗ bắt lỗi</b><span>Chương 5.1 · trả lời theo bảng hỏi–đáp · Error Trigger</span></div>
-    <div class="badge soon">Sắp mở</div>
-  </div>
+    <div class="badge">Mở</div>
+  </a>
 
-  <div class="row dim">
+  <a class="row" href="buoi-7.html">
     <div class="n">7</div>
     <div class="t"><b>Page tự trả lời</b><span>Chương 5.2 · Messenger, 24 giờ, dev mode</span></div>
-    <div class="badge soon">Sắp mở</div>
-  </div>
+    <div class="badge">Mở</div>
+  </a>
 
-  <div class="row dim">
+  <a class="row" href="buoi-8.html">
     <div class="n">8</div>
     <div class="t"><b>Một tin báo cáo mỗi sáng</b><span>Chương 6 · đa kênh, tổng hợp, gửi sếp</span></div>
-    <div class="badge soon">Sắp mở</div>
-  </div>
+    <div class="badge">Mở</div>
+  </a>
 
   <footer>Trang chỉ chia sẻ trong lớp, không hiện trên Google. Link mở là xem, không cần đăng nhập. · <a href="../">về bản cũ</a></footer>
 </div>
