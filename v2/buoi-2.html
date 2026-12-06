@@ -53,6 +53,9 @@
     background:rgba(31,78,121,.09);color:var(--blue);padding:2px 5px;border-radius:3px}
   .note{margin:14px 0;padding:13px 16px;background:rgba(179,38,30,.05);border:1px dashed rgba(179,38,30,.45);font-size:15px}
   .note b{color:var(--red)}
+  .btn{display:inline-block;text-decoration:none;background:var(--blue);color:#fff;padding:9px 16px;
+    border-radius:2px;font-size:14px;letter-spacing:.03em}
+  .btn:hover{background:#173d5e}
   .card{margin:16px 0 6px;background:#fff;border:1px solid var(--line);box-shadow:3px 4px 0 rgba(30,27,22,.07)}
   .card-head{padding:12px 18px;border-bottom:1px dashed var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
     background:linear-gradient(90deg,rgba(31,78,121,.05),transparent)}
@@ -129,15 +132,23 @@
 
   <section>
     <div class="no">0</div>
-    <h2><small>Trước khi vào lớp</small>Chuẩn bị</h2>
+    <h2><small>20 phút đầu buổi · làm tại lớp</small>Cắm chìa khoá Google</h2>
 
-    <p>Buổi này là buổi nặng nhất về chìa khoá, nên phần Google <strong>làm ở nhà</strong>.</p>
-    <table><tr><th>Việc</th><th>Xong chưa</th></tr><tr><td>Cắm 3 chìa khoá Google: Gmail · Sheets · Drive</td><td>ở nhà</td></tr><tr><td>Bot Telegram (đã có từ buổi 1)</td><td>rồi</td></tr><tr><td>4 mail thử: PDF mở được · PDF khoá mật khẩu · file Word · mail không file</td><td>ở nhà</td></tr></table><div class="note"><b>Làm trên lớp là cháy giờ.</b> Cắm chìa khoá Google là phần lâu nhất của chương 2, mà nó không dạy được gì thêm ngoài việc bấm Allow.</div>
+    <p><strong>Không có bài tập về nhà.</strong> Buổi này mọi thứ làm tại lớp — kể cả phần Google, vốn là phần lâu nhất của chương 2. Ai xong sớm thì chờ, ai kẹt thì tôi qua gỡ.</p>
+    <table><tr><th>Việc</th><th>Làm ở đâu</th><th>Bao lâu</th></tr><tr><td>Cắm 3 chìa khoá Google: Gmail · Sheets · Drive</td><td>tại lớp</td><td>15–20 phút</td></tr><tr><td>Bot Telegram (đã có từ buổi 1)</td><td>kiểm tra lại</td><td>1 phút</td></tr><tr><td>4 mail thử: PDF mở được · PDF khoá mật khẩu · file Word · mail không file</td><td>tại lớp, tôi phát</td><td>2 phút</td></tr><tr><td>Bật sẵn 3 tab: n8n · Sheets · Drive</td><td>tại lớp</td><td>—</td></tr></table>
+    <div class="card">
+      <div class="card-head"><span class="tag">Trang cũ, vẫn dùng</span><h4>Cấp quyền Google — 12 bước có ảnh</h4></div>
+      <div class="card-body">
+        <p style="margin:0 0 12px">Bản cũ đã viết sẵn hướng dẫn từng bước, có ảnh chụp màn hình và phần xử lý lỗi thường gặp. Kẹt ở bước nào mở đúng bước đó.</p>
+        <a class="btn" href="../s2/cap-quyen.html" target="_blank" rel="noopener">Mở hướng dẫn 12 bước →</a>
+      </div>
+    </div>
+    <div class="note"><b>Vì sao làm tại lớp:</b> cắm chìa khoá chỉ là bấm <i>Allow</i>, không dạy thêm được gì — nhưng kẹt một bước là mất cả buổi. Làm cùng nhau thì 20 phút xong, và tôi gỡ ngay tại chỗ.</div>
   </section>
 
   <section>
     <div class="no">1</div>
-    <h2><small>Phần chính · 45 phút</small>Năm tầng, đúng thứ tự này</h2>
+    <h2><small>Phần chính · 40 phút</small>Năm tầng, đúng thứ tự này</h2>
 
     <p>Điểm quan trọng nhất của buổi không phải node nào, mà là <em>thứ tự</em>: cất file trước, đọc file sau.</p>
     <table><tr><th>Tầng</th><th>Node</th><th>Làm gì</th><th>Được phép fail?</th></tr><tr><td>1 Nhận</td><td><code>Gmail trigger</code> → IF có file</td><td>bắt mọi mail, hỏi “có file không”</td><td>—</td></tr><tr><td>2 Cất</td><td><code>Split Out</code> → Drive tạo thư mục tháng → upload</td><td>lưu file, đổi tên chuẩn</td><td><span class="bad">Không</span></td></tr><tr><td>3 Đọc</td><td>IF là PDF → Extract (Continue on fail) → IF có chữ</td><td>lấy số tiền, nhà cung cấp</td><td><span class="ok">Có</span></td></tr><tr><td>4 Ghi</td><td><code>Sheets append</code></td><td>1 dòng/file, có cột trạng thái</td><td><span class="bad">Không</span></td></tr><tr><td>5 Báo</td><td>Sheets đọc lại hôm nay → Telegram</td><td>1 tin gộp: “3 file mới, 1 cần mở tay”</td><td><span class="ok">Có</span></td></tr></table><div class="note"><b>Vì sao thứ tự này là bài học:</b> đọc trước mà gặp file khoá mật khẩu là workflow chết và <b>mất luôn file</b>. Cất file không được phép thất bại; đọc file thì được phép.</div>
