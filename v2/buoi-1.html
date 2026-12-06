@@ -310,10 +310,10 @@
 
     <div class="prompt">
       <div class="prompt-h"><span>Nói với Claude</span><button class="copy" data-copy>Copy</button></div>
-      <pre>Tạo cho tôi workflow "Việc có hạn" gồm 3 ô nhập: tên việc, ngày hạn, ghi chú.
-Dùng node Form Trigger, sau đó ghi một dòng vào Data Table tên "viec".
-Ràng buộc: chỉ dùng 2 node này, không thêm gì khác.
-Nói rõ cho tôi mỗi node nhận gì và trả ra gì.</pre>
+      <pre>Tạo workflow "Việc có hạn": form có 3 ô — tên việc, ngày hạn, ghi chú — ghi vào Data Table "viec".
+Chỉ dùng 2 node: Form Trigger và Data Table.
+
+Trước khi làm, trao đổi kỹ với tôi để chốt yêu cầu — chỗ nào chưa rõ thì hỏi, đừng đoán.</pre>
     </div>
   </section>
 
@@ -346,10 +346,10 @@ Nói rõ cho tôi mỗi node nhận gì và trả ra gì.</pre>
 
     <div class="prompt">
       <div class="prompt-h"><span>Nói với Claude</span><button class="copy" data-copy>Copy</button></div>
-      <pre>Thêm workflow "Nhắc hạn": 8 giờ sáng mỗi ngày, đọc Data Table "viec",
-lọc các dòng có ngày hạn trong 3 ngày tới và chưa đánh dấu xong,
-rồi gộp thành MỘT tin Telegram. Không có dòng nào thì không gửi gì.
-Dùng múi giờ Asia/Ho_Chi_Minh. Nói rõ node nào làm việc lọc.</pre>
+      <pre>Thêm workflow "Nhắc hạn": 8:00 sáng mỗi ngày, đọc Data Table "viec", lọc việc có hạn trong 3 ngày tới và chưa xong, gộp thành 1 tin Telegram.
+Không có việc nào thì không gửi gì. Múi giờ Asia/Ho_Chi_Minh.
+
+Trước khi làm, trao đổi kỹ với tôi để chốt yêu cầu — chỗ nào chưa rõ thì hỏi, đừng đoán.</pre>
     </div>
 
     <div class="note"><b>Bot Telegram, 5 phút:</b> mở Telegram → tìm <code>@BotFather</code> → gõ <code>/newbot</code> → đặt tên → nhận token → dán vào credential Telegram trong n8n → nhắn cho bot một câu để lấy chat id.</div>

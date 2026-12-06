@@ -148,9 +148,20 @@
 
   <section>
     <div class="no">1</div>
-    <h2><small>Phần chính · 40 phút</small>Năm tầng, đúng thứ tự này</h2>
+    <h2><small>Phần chính · 40 phút</small>Nói một câu trước, rồi mới chia tầng</h2>
 
-    <p>Điểm quan trọng nhất của buổi không phải node nào, mà là <em>thứ tự</em>: cất file trước, đọc file sau.</p>
+    <p><b>Cả workflow chỉ là một câu:</b> mail có file → cất file vào Drive → ghi một dòng vào sổ → báo bạn một tin. Năm tầng bên dưới chỉ là chia nhỏ câu đó.</p>
+    <div class="card">
+      <div class="card-head"><span class="tag">Ví dụ thật</span><h4>Một mail hoá đơn điện, 8:12 sáng</h4></div>
+      <div class="card-body">
+        <p class="chain">Mail EVN <i>→</i> Drive/Hoá đơn/2026-11 <i>→</i> 1 dòng trong sổ <i>→</i> 1 tin Telegram</p>
+        <div class="run">
+          <div><span>Chạy thế nào</span>8:12 mail tới có file <code>hoadon.pdf</code>. 8:13 file nằm trong thư mục tháng, tên đổi thành <code>2026-11-15_EVN_hoa-don_1250000.pdf</code>, sổ có một dòng. 8:14 điện thoại bạn có tin: “1 file mới · 1.250.000đ”.</div>
+          <div><span>Giúp gì</span>Không phải mở mail, không phải tải về, không phải đặt tên.</div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:16px">Điểm quan trọng nhất của buổi không phải node nào, mà là <em>thứ tự</em>: cất file trước, đọc file sau.</p>
     <table><tr><th>Tầng</th><th>Node</th><th>Làm gì</th><th>Được phép fail?</th></tr><tr><td>1 Nhận</td><td><code>Gmail trigger</code> → IF có file</td><td>bắt mọi mail, hỏi “có file không”</td><td>—</td></tr><tr><td>2 Cất</td><td><code>Split Out</code> → Drive tạo thư mục tháng → upload</td><td>lưu file, đổi tên chuẩn</td><td><span class="bad">Không</span></td></tr><tr><td>3 Đọc</td><td>IF là PDF → Extract (Continue on fail) → IF có chữ</td><td>lấy số tiền, nhà cung cấp</td><td><span class="ok">Có</span></td></tr><tr><td>4 Ghi</td><td><code>Sheets append</code></td><td>1 dòng/file, có cột trạng thái</td><td><span class="bad">Không</span></td></tr><tr><td>5 Báo</td><td>Sheets đọc lại hôm nay → Telegram</td><td>1 tin gộp: “3 file mới, 1 cần mở tay”</td><td><span class="ok">Có</span></td></tr></table><div class="note"><b>Vì sao thứ tự này là bài học:</b> đọc trước mà gặp file khoá mật khẩu là workflow chết và <b>mất luôn file</b>. Cất file không được phép thất bại; đọc file thì được phép.</div>
   </section>
 
@@ -182,20 +193,17 @@
     <h2><small>Dán vào Claude</small>Câu bắt buộc phải có</h2>
 <div class="prompt">
       <div class="prompt-h"><span>Nói với Claude</span><button class="copy" data-copy>Copy</button></div>
-      <pre>Tạo workflow: bắt MỌI mail có file đính kèm (bỏ mail do tôi gửi).
-Luôn lưu file vào Drive theo thư mục tháng trước, rồi mới thử đọc.
-Nếu PDF có mật khẩu hoặc đọc ra rỗng thì KHÔNG dừng workflow: vẫn lưu file,
-ghi trạng thái "cần mở tay" và nhắn Telegram.
-Node đọc PDF đặt Continue on fail.
-Thư mục lấy từ sheet "nguồn" (người gửi chứa → thư mục), không viết cứng trong workflow.
-Thông báo gộp 1 tin, không mỗi file một tin.
-Nói rõ mỗi node làm gì và chỗ nào có thể làm mất file.</pre>
+      <pre>Tạo workflow: mail có file đính kèm → lưu file vào Drive theo thư mục tháng → ghi 1 dòng vào Sheets → gửi tôi 1 tin Telegram tổng hợp.
+
+PDF đọc được thì trích số tiền. PDF khoá mật khẩu thì vẫn lưu, ghi "cần mở tay", không được dừng workflow.
+
+Trước khi làm, trao đổi kỹ với tôi để chốt yêu cầu — chỗ nào chưa rõ thì hỏi, đừng đoán.</pre>
     </div>
   </section>
 
   <section>
     <div class="no">6</div>
-    <h2><small>Nếu còn thời gian</small>Hai việc nối tiếp</h2>
+    <h2><small>Nếu còn thời gian</small>Hai việc làm thêm</h2>
 <div class="extras"><div class="extra"><h4>Trang tra cứu hoá đơn</h4><p>Mở một link, chọn tháng, thấy bảng file kèm link Drive — thay vì mở Sheets. Đây là viên gạch thứ hai của <b>trang nội bộ</b>.</p></div><div class="extra"><h4>Tài liệu khách gửi</h4><p>Cùng khuôn, nhưng cất theo tên khách thay vì theo tháng — dùng khi làm việc với khách thường xuyên.</p></div></div>
   </section>
 
