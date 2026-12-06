@@ -378,15 +378,20 @@ Dùng múi giờ Asia/Ho_Chi_Minh. Nói rõ node nào làm việc lọc.</pre>
   <!-- 6 -->
   <section>
     <div class="no">5</div>
-    <h2><small>Nếu còn thời gian</small>Hai việc nối tiếp</h2>
+    <h2><small>Nếu còn thời gian · không bắt buộc</small>Hai việc làm thêm</h2>
+    <p>Đây không phải bài mới. Cả hai đều là <em>sửa chính hai workflow vừa dựng</em> — nên chỉ làm khi bạn đã nộp đủ 5 mục ở trên.</p>
     <div class="extras">
       <div class="extra">
-        <h4>Trang cảm ơn có mã</h4>
-        <p>Điền form xong, thay vì trang trắng, hiện “Cảm ơn — mã ĐK-0012”. Đây là viên gạch đầu tiên của <strong>trang nội bộ</strong> mà bạn sẽ dựng dần đến buổi 8.</p>
+        <h4>1 · Đổi trang kết thúc của form</h4>
+        <p><b>Hiện tại:</b> điền xong, n8n hiện một trang trắng chỉ ghi “Form submitted”.<br>
+        <b>Làm thêm:</b> trong node Form, phần <i>Respond</i>, chọn trả về một câu: “Đã ghi việc: <code>{{ $json.ten_viec }}</code> — hạn <code>{{ $json.han }}</code>”.<br>
+        <b>Để làm gì:</b> người nộp thấy đúng tên việc mình vừa nhập là biết máy đã nhận, không điền lại lần hai. Đây cũng là mầm của <b>trang nội bộ</b> bạn sẽ dựng đến buổi 8.</p>
       </div>
       <div class="extra">
-        <h4>Nhắc hai lần mỗi ngày</h4>
-        <p>Thêm một lịch 17:00 cho việc gấp. Cùng một workflow, chỉ thêm một cái khởi động — và bạn sẽ thấy vì sao “trigger” là thứ đáng hiểu nhất buổi hôm nay.</p>
+        <h4>2 · Gắn thêm lịch 17:00</h4>
+        <p><b>Hiện tại:</b> workflow 2 chỉ có một cái khởi động — 8:00 sáng, nhắc việc trong 3 ngày.<br>
+        <b>Làm thêm:</b> thêm <b>một Schedule thứ hai</b> vào chính workflow đó, 17:00, lọc chặt hơn: chỉ việc hạn ≤ 1 ngày, gửi câu “Ngày mai tới hạn”.<br>
+        <b>Để làm gì:</b> thấy tận mắt một workflow có thể có <b>nhiều trigger</b> — và vì sao trigger là thứ đáng hiểu nhất buổi hôm nay.</p>
       </div>
     </div>
   </section>
